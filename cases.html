@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الحالات - عيادة المخ والأعصاب</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        :root { --primary: #059669; --primary-dark: #047857; --gold: #fbbf24; --dark: #1f2937; --gray: #6b7280; --red: #dc2626; }
+        body { background: linear-gradient(135deg, #f0fdf4, #d1fae5); min-height: 100vh; }
+        
+        .navbar { background: white; padding: 15px 0; position: fixed; top: 0; left: 0; right: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.4rem; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+        .nav-links a { color: var(--dark); text-decoration: none; margin-right: 20px; font-weight: 600; }
+        
+        .login-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); }
+        .login-box { background: white; padding: 40px; border-radius: 25px; text-align: center; width: 100%; max-width: 350px; box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
+        .login-box .icon { width: 80px; height: 80px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+        .login-box .icon i { font-size: 2rem; color: white; }
+        .login-box h2 { color: var(--primary); margin-bottom: 10px; }
+        .login-box p { color: var(--gray); margin-bottom: 25px; }
+        .login-box input { width: 100%; padding: 15px; border: 2px solid #e5e7eb; border-radius: 12px; margin-bottom: 15px; font-size: 1rem; font-family: 'Cairo'; }
+        .login-box input:focus { border-color: var(--primary); outline: none; }
+        .login-box button { width: 100%; background: var(--primary); color: white; padding: 15px; border: none; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; }
+        .login-box .error { color: var(--red); margin-top: 15px; }
+        
+        .cases-page { display: none; }
+        .header { padding: 100px 0 40px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); text-align: center; }
+        .header h1 { color: white; font-size: 2rem; }
+        .stats { display: flex; justify-content: center; gap: 15px; margin-top: 30px; }
+        .stat { background: rgba(255,255,255,0.2); padding: 15px 25px; border-radius: 12px; }
+        .stat .num { color: white; font-size: 1.5rem; font-weight: 800; display: block; }
+        .stat .lbl { color: rgba(255,255,255,0.8); font-size: 0.8rem; }
+        
+        .main-content { display: grid; grid-template-columns: 350px 1fr; gap: 25px; max-width: 1200px; margin: -20px auto 50px; padding: 0 20px; }
+        .add-form { background: white; border-radius: 20px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); position: sticky; top: 100px; }
+        .add-form h2 { color: var(--primary); margin-bottom: 20px; }
+        
+        .form-field { width: 100%; padding: 12px; border: 2px solid #e5e7eb; border-radius: 10px; margin-bottom: 12px; font-size: 0.95rem; font-family: 'Cairo'; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .btn-add { width: 100%; background: var(--primary); color: white; padding: 14px; border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; }
+        
+        .case-card { background: white; border-radius: 15px; padding: 20px; margin-bottom: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); }
+        .case-card h3 { color: var(--dark); margin-bottom: 8px; }
+        .case-card .badge { display: inline-block; padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; margin-bottom: 10px; }
+        .case-card .badge.new { background: #dbeafe; color: #1e40af; }
+        .case-card .badge.followup { background: #fef3c7; color: #b45309; }
+        .case-card .actions { display: flex; gap: 10px; padding-top: 15px; border-top: 1px solid #e5e7eb; }
+        .case-card .actions button { flex: 1; padding: 10px; border: none; border-radius: 8px; cursor: pointer; }
+        .case-card .actions .delete { background: #fee2e2; color: var(--red); }
+        
+        .empty { text-align: center; padding: 60px; color: var(--gray); }
+        
+        @media (max-width: 900px) { .main-content { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo"><i class="fas fa-brain"></i> مخ واعصاب</a>
+                <div class="nav-links">
+                    <a href="index.html">الرئيسية</a>
+                    <a href="booking.html">احجز</a>
+                    <a href="contact.html">تواصل</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="login-page" id="loginPage">
+        <div class="login-box">
+            <div class="icon"><i class="fas fa-lock"></i></div>
+            <h2>صفحة الحالات</h2>
+            <p>أدخل كلمة المرور للوصول</p>
+            <input type="password" id="password" placeholder="اكتب كلمة المرور">
+            <button onclick="checkPassword()">دخول</button>
+            <p class="error" id="error"></p>
+        </div>
+    </div>
+
+    <div class="cases-page" id="casesPage">
+        <section class="header">
+            <h1><i class="fas fa-notes-medical"></i> الحالات المرضية</h1>
+            <div class="stats">
+                <div class="stat"><span class="num" id="total">0</span><span class="lbl">إجمالي</span></div>
+                <div class="stat"><span class="num" id="newCases">0</span><span class="lbl">جديد</span></div>
+                <div class="stat"><span class="num" id="followup">0</span><span class="lbl">متابعة</span></div>
+            </div>
+        </section>
+
+        <div class="main-content">
+            <div class="add-form">
+                <h2><i class="fas fa-plus-circle"></i> إضافة حالة جديدة</h2>
+                <form id="caseForm">
+                    <input type="text" class="form-field" id="patientName" placeholder="اسم المريض" required>
+                    <input type="tel" class="form-field" id="patientPhone" placeholder="رقم الهاتف">
+                    <div class="form-row">
+                        <input type="number" class="form-field" id="patientAge" placeholder="العمر">
+                        <select class="form-field" id="patientGender">
+                            <option value="">الجنس</option>
+                            <option value="ذكر">ذكر</option>
+                            <option value="أنثى">أنثى</option>
+                        </select>
+                    </div>
+                    <select class="form-field" id="caseType">
+                        <option value="">نوع الحالة</option>
+                        <option value="new">جديد</option>
+                        <option value="followup">متابعة</option>
+                        <option value="chronic">مزمن</option>
+                    </select>
+                    <select class="form-field" id="diagnosis">
+                        <option value="">التشخيص</option>
+                        <option value="صداع">صداع</option>
+                        <option value="دوخة">دوخة</option>
+                        <option value="ألم ظهر">ألم الظهر</option>
+                        <option value="ألم رقبة">ألم الرقبة</option>
+                        <option value="تنميل">تنميل</option>
+                        <option value="صرع">صرع</option>
+                    </select>
+                    <textarea class="form-field" id="symptoms" placeholder="الأعراض"></textarea>
+                    <textarea class="form-field" id="treatment" placeholder="العلاج"></textarea>
+                    <button type="submit" class="btn-add">حفظ الحالة</button>
+                </form>
+            </div>
+
+            <div class="cases-list">
+                <h2><i class="fas fa-list"></i> قائمة الحالات</h2>
+                <div id="casesContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // كلمة المرور - غيريها من هنا
+        const CASE_PASSWORD = '12345';
+        const STORAGE_KEY = 'clinic_cases';
+        
+        if (localStorage.getItem('cases_logged_in') === 'true') {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('casesPage').style.display = 'block';
+            updateStats();
+            displayCases();
+        }
+        
+        function checkPassword() {
+            const pass = document.getElementById('password').value;
+            if (pass === CASE_PASSWORD) {
+                localStorage.setItem('cases_logged_in', 'true');
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('casesPage').style.display = 'block';
+                updateStats();
+                displayCases();
+            } else {
+                document.getElementById('error').textContent = 'كلمة المرور خطأ';
+            }
+        }
+        
+        function getCases() {
+            return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        }
+        
+        function updateStats() {
+            const cases = getCases();
+            document.getElementById('total').textContent = cases.length;
+            document.getElementById('newCases').textContent = cases.filter(c => c.caseType === 'new').length;
+            document.getElementById('followup').textContent = cases.filter(c => c.caseType === 'followup').length;
+        }
+        
+        function displayCases() {
+            const cases = getCases();
+            const container = document.getElementById('casesContainer');
+            
+            if (cases.length === 0) {
+                container.innerHTML = '<div class="empty"><i class="fas fa-folder-open"></i><h3>لا توجد حالات</h3></div>';
+                return;
+            }
+            
+            container.innerHTML = cases.map(c => `
+                <div class="case-card">
+                    <h3>${c.patientName}</h3>
+                    <span class="badge ${c.caseType}">${c.caseType === 'new' ? 'جديد' : c.caseType === 'followup' ? 'متابعة' : 'مزمن'}</span>
+                    <p>📱 ${c.patientPhone || '-'} | 🎂 ${c.patientAge || '-'}</p>
+                    <p>🏥 التشخيص: ${c.diagnosis || 'غير محدد'}</p>
+                    <div class="actions">
+                        <button class="delete" onclick="deleteCase(${c.id})">حذف</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        document.getElementById('caseForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const caseData = {
+                id: Date.now(),
+                patientName: document.getElementById('patientName').value,
+                patientPhone: document.getElementById('patientPhone').value,
+                patientAge: document.getElementById('patientAge').value,
+                patientGender: document.getElementById('patientGender').value,
+                caseType: document.getElementById('caseType').value || 'new',
+                diagnosis: document.getElementById('diagnosis').value,
+                symptoms: document.getElementById('symptoms').value,
+                treatment: document.getElementById('treatment').value,
+                createdAt: new Date().toISOString()
+            };
+            
+            const cases = getCases();
+            cases.push(caseData);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(cases));
+            
+            document.getElementById('caseForm').reset();
+            alert('✅ تم حفظ الحالة!');
+            updateStats();
+            displayCases();
+        });
+        
+        function deleteCase(id) {
+            if (confirm('حذف هذه الحالة؟')) {
+                const cases = getCases().filter(c => c.id !== id);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(cases));
+                updateStats();
+                displayCases();
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>حجز موعد - عيادة المخ والأعصاب</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background: linear-gradient(135deg, #ecfdf5, #d1fae5); min-height: 100vh; }
+        .navbar { background: white; padding: 15px 0; position: fixed; top: 0; left: 0; right: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.4rem; font-weight: 800; color: #059669; display: flex; align-items: center; gap: 8px; }
+        .nav-links a { color: #374151; text-decoration: none; margin-right: 20px; font-weight: 600; }
+        .nav-links a:hover, .nav-links a.active { color: #059669; }
+        .header { background: linear-gradient(135deg, #059669, #047857); padding: 110px 0 40px; text-align: center; }
+        .header h1 { color: white; font-size: 2rem; }
+        .header h1 i { color: #fbbf24; margin-left: 10px; }
+        .header p { color: rgba(255,255,255,0.85); margin-top: 10px; }
+        .card { max-width: 550px; margin: -25px auto 60px; background: white; border-radius: 25px; padding: 35px; box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+        .section-title { color: #059669; margin-bottom: 18px; font-size: 1.1rem; }
+        .time-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 30px; }
+        .time-btn { background: #f0fdf4; border: 2px solid transparent; padding: 15px 8px; border-radius: 12px; text-align: center; cursor: pointer; font-weight: 700; transition: 0.3s; }
+        .time-btn:hover { border-color: #fbbf24; }
+        .time-btn.active { background: #059669; color: white; border-color: #fbbf24; }
+        .form-field { width: 100%; padding: 15px; border: 2px solid #e5e7eb; border-radius: 12px; margin-bottom: 15px; font-size: 1rem; font-family: 'Cairo', sans-serif; }
+        .form-field:focus { outline: none; border-color: #059669; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .send-btn { width: 100%; background: linear-gradient(135deg, #22c55e, #16a34a); color: white; padding: 18px; border: none; border-radius: 14px; font-size: 1.1rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .float { position: fixed; bottom: 25px; right: 25px; width: 60px; height: 60px; background: #22c55e; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; color: white; z-index: 99; text-decoration: none; }
+        @media (max-width: 500px) { .time-grid { grid-template-columns: repeat(3, 1fr); } .form-row { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo"><i class="fas fa-brain"></i> مخ واعصاب</a>
+                <div class="nav-links">
+                    <a href="index.html">الرئيسية</a>
+                    <a href="booking.html" class="active">احجز</a>
+                    <a href="cases.html">الحالات</a>
+                    <a href="bookings.html">حجوزاتي</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="header">
+        <h1><i class="fas fa-calendar-check"></i> احجز موعد</h1>
+        <p>اختر الوقت وأدخل بياناتك</p>
+    </section>
+
+    <div class="card">
+        <h3 class="section-title"><i class="fas fa-clock"></i> اختر الوقت</h3>
+        <div class="time-grid" id="timeOptions">
+            <button type="button" class="time-btn" data-time="09:00">09:00 ص</button>
+            <button type="button" class="time-btn" data-time="10:00">10:00 ص</button>
+            <button type="button" class="time-btn" data-time="11:00">11:00 ص</button>
+            <button type="button" class="time-btn" data-time="12:00">12:00 م</button>
+            <button type="button" class="time-btn" data-time="14:00">02:00 م</button>
+            <button type="button" class="time-btn" data-time="15:00">03:00 م</button>
+            <button type="button" class="time-btn" data-time="16:00">04:00 م</button>
+            <button type="button" class="time-btn" data-time="17:00">05:00 م</button>
+        </div>
+
+        <h3 class="section-title" style="margin-top: 25px;"><i class="fas fa-user-edit"></i> البيانات</h3>
+        <form id="bookingForm">
+            <input type="text" class="form-field" id="name" placeholder="👤 الاسم الكامل" required>
+            <input type="tel" class="form-field" id="phone" placeholder="📱 رقم الهاتف" required>
+            <div class="form-row">
+                <input type="number" class="form-field" id="age" placeholder="العمر">
+                <select class="form-field" id="gender">
+                    <option value="">النوع</option>
+                    <option value="ذكر">ذكر</option>
+                    <option value="أنثى">أنثى</option>
+                </select>
+            </div>
+            <textarea class="form-field" id="notes" rows="3" placeholder="ملاحظات (اختياري)"></textarea>
+            <button type="submit" class="send-btn"><i class="fab fa-whatsapp"></i> تأكيد الحجز</button>
+        </form>
+    </div>
+
+    <a href="contact.html" class="float"><i class="fab fa-whatsapp"></i></a>
+
+    <script>
+    const PHONE = "201234567890";
+    const STORAGE_KEY = 'clinic_bookings';
+    let selectedTime = null;
+
+    document.querySelectorAll('.time-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.time-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            selectedTime = this.dataset.time;
+        });
+    });
+
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('name').value;
+        const phone = document.getElementById('phone').value;
+        const age = document.getElementById('age').value;
+        const gender = document.getElementById('gender').value;
+        const notes = document.getElementById('notes').value;
+
+        if (!name || !phone) { alert('املأ الاسم والهاتف'); return; }
+
+        const bookings = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        bookings.push({ id: Date.now(), name, phone, age, gender, notes, time: selectedTime || 'لم يحدد', createdAt: new Date().toISOString(), status: 'pending' });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+
+        const msg = `*حجز جديد* 🏥\n👤 الاسم: ${name}\n📱 الهاتف: ${phone}\n⏰ الوقت: ${selectedTime || 'لم يحدد'}`;
+        window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
+        alert('✅ تم الحجز!');
+        setTimeout(() => window.location.href = 'bookings.html', 1500);
+    });
+    </script>
+</body>
+</html>

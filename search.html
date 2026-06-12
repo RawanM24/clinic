@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ابحث عن مرض - عيادة المخ والأعصاب</title>
+    <link rel="stylesheet" href="css/disease.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo"><i class="fas fa-brain"></i><span>مخ واعصاب</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="booking.html">احجز موعد</a></li>
+                <li><a href="disease-search.html" class="active">ابحث عن مرض</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="disease-search-section">
+        <div class="container">
+            <div class="search-header">
+                <h1><i class="fas fa-search-plus"></i> ابحث عن المرض</h1>
+                <p>ابحث في مجال المخ والأعصاب</p>
+            </div>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="diseaseSearchInput" placeholder="اكتب اسم المرض...">
+            </div>
+            <div class="categories-filter">
+                <button class="category-btn active" data-category="all">الكل</button>
+                <button class="category-btn" data-category="brain">المخ</button>
+                <button class="category-btn" data-category="nerves">الأعصاب</button>
+                <button class="category-btn" data-category="spine">العمود الفقري</button>
+                <button class="category-btn" data-category="vessels">الأوعية</button>
+            </div>
+            <div class="diseases-results" id="diseasesResults"></div>
+            <div class="no-results" id="noResults"><i class="fas fa-search"></i><h3>لم يتم العثور على نتائج</h3></div>
+        </div>
+    </section>
+
+    <a href="https://wa.me/201017318705" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <footer><div class="footer-bottom"><p>© 2024 عيادة المخ والأعصاب</p></div></footer>
+    <script src="js/disease.js"></script>
+</body>
+</html>

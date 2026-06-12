@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجوزاتي - عيادة المخ والأعصاب</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background: linear-gradient(135deg, #ecfdf5, #d1fae5); min-height: 100vh; }
+        
+        .navbar { background: white; padding: 15px 0; position: fixed; top: 0; left: 0; right: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.4rem; font-weight: 800; color: #059669; display: flex; align-items: center; gap: 8px; }
+        .nav-links a { color: #374151; text-decoration: none; margin-right: 20px; font-weight: 600; }
+        .nav-links a:hover, .nav-links a.active { color: #059669; }
+        
+        .header { background: linear-gradient(135deg, #059669, #047857); padding: 110px 0 40px; text-align: center; }
+        .header h1 { color: white; font-size: 2rem; }
+        .header h1 i { color: #fbbf24; margin-left: 10px; }
+        .header p { color: rgba(255,255,255,0.8); margin-top: 8px; }
+        
+        .stats { display: flex; justify-content: center; gap: 15px; margin-top: 30px; }
+        .stat { background: rgba(255,255,255,0.2); padding: 18px 28px; border-radius: 15px; }
+        .stat .num { color: white; font-size: 1.8rem; font-weight: 800; display: block; }
+        .stat .lbl { color: rgba(255,255,255,0.8); font-size: 0.85rem; }
+        
+        .search { max-width: 500px; margin: 25px auto 0; position: relative; }
+        .search input { width: 100%; padding: 15px 50px 15px 20px; border: none; border-radius: 50px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); font-family: 'Cairo', sans-serif; }
+        .search i { position: absolute; right: 40px; top: 50%; transform: translateY(-50%); color: #9ca3af; }
+        
+        .container-list { max-width: 800px; margin: 0 auto; padding: 30px 20px 100px; }
+        
+        .booking { background: white; border-radius: 20px; margin-bottom: 20px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.08); }
+        .booking .top { display: flex; justify-content: space-between; padding: 20px; background: #f9fafb; border-bottom: 1px solid #e5e7eb; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .booking .patient { display: flex; align-items: center; gap: 15px; }
+        .booking .avatar { width: 45px; height: 45px; background: #059669; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; }
+        .booking .info h3 { font-size: 1.1rem; }
+        .booking .info p { color: #6b7280; font-size: 0.9rem; }
+        .booking .status { padding: 8px 20px; border-radius: 25px; font-weight: 700; font-size: 0.85rem; }
+        .booking .status.pending { background: #fef3c7; color: #b45309; }
+        .booking .status.confirmed { background: #d1fae5; color: #047857; }
+        
+        .booking .body { padding: 20px; }
+        .booking .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+        .booking .item { display: flex; align-items: center; gap: 12px; padding: 14px; background: #f9fafb; border-radius: 12px; }
+        .booking .item i { color: #059669; }
+        .booking .item span { color: #9ca3af; font-size: 0.8rem; display: block; }
+        .booking .item strong { display: block; }
+        
+        .booking .notes { margin-top: 14px; padding: 14px; background: #fefce8; border-radius: 12px; border-right: 4px solid #fbbf24; display: flex; gap: 10px; }
+        .booking .notes i { color: #d97706; }
+        .booking .notes p { color: #92400e; font-size: 0.9rem; }
+        
+        .booking .actions { display: flex; gap: 10px; padding: 15px 20px; border-top: 1px solid #e5e7eb; background: #fafafa; }
+        .booking .actions button { flex: 1; padding: 12px; border: none; border-radius: 10px; cursor: pointer; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; font-family: 'Cairo', sans-serif; }
+        .booking .actions .green { background: #d1fae5; color: #047857; }
+        .booking .actions .wa { background: #22c55e; color: white; }
+        .booking .actions .red { background: #fee2e2; color: #dc2626; }
+        
+        .empty { text-align: center; padding: 80px 20px; }
+        .empty i { font-size: 5rem; color: #059669; margin-bottom: 20px; }
+        .empty h2 { color: #059669; margin-bottom: 10px; }
+        .empty p { color: #6b7280; margin-bottom: 25px; }
+        .empty a { display: inline-block; background: #059669; color: white; padding: 15px 40px; border-radius: 50px; font-weight: 700; text-decoration: none; }
+        
+        .float { position: fixed; bottom: 25px; right: 25px; width: 60px; height: 60px; background: #059669; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; color: white; z-index: 99; text-decoration: none; }
+        
+        footer { background: #111827; color: white; padding: 25px 0; text-align: center; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo"><i class="fas fa-brain"></i> مخ واعصاب</a>
+                <div class="nav-links">
+                    <a href="index.html">الرئيسية</a>
+                    <a href="booking.html">احجز</a>
+                    <a href="bookings.html" class="active">حجوزاتي</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="header">
+        <h1><i class="fas fa-calendar-check"></i> حجوزاتي</h1>
+        <p>شاهد جميع مواعيدك</p>
+        
+        <div class="stats">
+            <div class="stat"><span class="num" id="total">0</span><span class="lbl">الإجمالي</span></div>
+            <div class="stat"><span class="num" id="pending">0</span><span class="lbl">قيد الانتظار</span></div>
+            <div class="stat"><span class="num" id="confirmed">0</span><span class="lbl">مؤكد</span></div>
+        </div>
+    </section>
+
+    <div class="search">
+        <i class="fas fa-search"></i>
+        <input type="text" id="search" placeholder="ابحث بالاسم أو الهاتف...">
+    </div>
+
+    <div class="container-list" id="list">
+        <!-- الحجوزات هنا -->
+    </div>
+
+    <a href="booking.html" class="float"><i class="fas fa-plus"></i></a>
+
+    <footer>
+        <p>© 2024 عيادة المخ والأعصاب</p>
+    </footer>
+
+    <script>
+    const STORAGE_KEY = 'clinic_bookings';
+    
+    function getBookings() {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    }
+    
+    function loadBookings() {
+        const data = getBookings();
+        
+        // تحديث الإحصائيات
+        document.getElementById('total').textContent = data.length;
+        document.getElementById('pending').textContent = data.filter(b => b.status === 'pending').length;
+        document.getElementById('confirmed').textContent = data.filter(b => b.status === 'confirmed').length;
+        
+        const list = document.getElementById('list');
+        
+        if (data.length === 0) {
+            list.innerHTML = '<div class="empty"><i class="fas fa-calendar-times"></i><h2>لا توجد حجوزات</h2><p>احجز موعد جديد</p><a href="booking.html">احجز جديد</a></div>';
+            return;
+        }
+        
+        list.innerHTML = data.map((b, i) => `
+            <div class="booking">
+                <div class="top">
+                    <div class="patient">
+                        <div class="avatar">${i + 1}</div>
+                        <div class="info">
+                            <h3>${b.name}</h3>
+                            <p>⏰ ${b.time}</p>
+                        </div>
+                    </div>
+                    <div class="status ${b.status || 'pending'}">${b.status === 'confirmed' ? '✓ مؤكد' : '⏰ قيد الانتظار'}</div>
+                </div>
+                <div class="body">
+                    <div class="grid">
+                        <div class="item"><i class="fas fa-user"></i><div><span>الاسم</span><strong>${b.name}</strong></div></div>
+                        <div class="item"><i class="fas fa-phone"></i><div><span>الهاتف</span><strong>${b.phone}</strong></div></div>
+                        <div class="item"><i class="fas fa-clock"></i><div><span>الوقت</span><strong>${b.time}</strong></div></div>
+                        <div class="item"><i class="fas fa-birthday-cake"></i><div><span>العمر</span><strong>${b.age || '-'}</strong></div></div>
+                    </div>
+                    ${b.notes ? `<div class="notes"><i class="fas fa-sticky-note"></i><p>${b.notes}</p></div>` : ''}
+                </div>
+                <div class="actions">
+                    <button class="green" onclick="confirmBtn(${b.id})"><i class="fas fa-check"></i> تأكيد</button>
+                    <button class="wa" onclick="sendWa('${b.phone}')"><i class="fab fa-whatsapp"></i> واتساب</button>
+                    <button class="red" onclick="deleteBtn(${b.id})"><i class="fas fa-trash"></i> حذف</button>
+                </div>
+            </div>
+        `).join('');
+    }
+    
+    // بحث
+    document.getElementById('search').addEventListener('input', function(e) {
+        const term = e.target.value.toLowerCase();
+        const all = getBookings();
+        const filtered = all.filter(b => b.name.toLowerCase().includes(term) || b.phone.includes(term));
+        
+        const list = document.getElementById('list');
+        if (filtered.length === 0) {
+            list.innerHTML = '<div class="empty"><i class="fas fa-search"></i><h2>لا توجد نتائج</h2></div>';
+            return;
+        }
+        
+        list.innerHTML = filtered.map((b, i) => `
+            <div class="booking">
+                <div class="top">
+                    <div class="patient">
+                        <div class="avatar">${i + 1}</div>
+                        <div class="info"><h3>${b.name}</h3><p>⏰ ${b.time}</p></div>
+                    </div>
+                    <div class="status ${b.status || 'pending'}">${b.status === 'confirmed' ? '✓ مؤكد' : '⏰ قيد الانتظار'}</div>
+                </div>
+                <div class="body">
+                    <div class="grid">
+                        <div class="item"><i class="fas fa-user"></i><div><span>الاسم</span><strong>${b.name}</strong></div></div>
+                        <div class="item"><i class="fas fa-phone"></i><div><span>الهاتف</span><strong>${b.phone}</strong></div></div>
+                        <div class="item"><i class="fas fa-clock"></i><div><span>الوقت</span><strong>${b.time}</strong></div></div>
+                        <div class="item"><i class="fas fa-birthday-cake"></i><div><span>العمر</span><strong>${b.age || '-'}</strong></div></div>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button class="green" onclick="confirmBtn(${b.id})"><i class="fas fa-check"></i> تأكيد</button>
+                    <button class="wa" onclick="sendWa('${b.phone}')"><i class="fab fa-whatsapp"></i> واتساب</button>
+                    <button class="red" onclick="deleteBtn(${b.id})"><i class="fas fa-trash"></i> حذف</button>
+                </div>
+            </div>
+        `).join('');
+    });
+    
+    // تأكيد
+    window.confirmBtn = function(id) {
+        if (!confirm('تأكيد هذا الحجز؟')) return;
+        const all = getBookings();
+        const idx = all.findIndex(b => b.id === id);
+        if (idx !== -1) {
+            all[idx].status = 'confirmed';
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+            loadBookings();
+        }
+    };
+    
+    // حذف
+    window.deleteBtn = function(id) {
+        if (!confirm('حذف هذا الحجز؟')) return;
+        const all = getBookings().filter(b => b.id !== id);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+        loadBookings();
+    };
+    
+    // واتساب
+    window.sendWa = function(phone) {
+        window.open('https://wa.me/' + phone, '_blank');
+    };
+    
+    loadBookings();
+    </script>
+</body>
+</html>

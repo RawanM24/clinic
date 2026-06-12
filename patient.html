@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل مريض - عيادة المخ والأعصاب</title>
+    <link rel="stylesheet" href="css/patient.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo"><i class="fas fa-brain"></i><span>مخ واعصاب</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="patient.html" class="active">تسجيل مريض</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="patient-section">
+        <div class="container">
+            <div class="patient-header">
+                <h1><i class="fas fa-user-plus"></i> تسجيل مريض جديد</h1>
+                <p>سجل بيانات المريض</p>
+            </div>
+            <div class="patients-list-section">
+                <h3>المرضى المسجلين</h3>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="patientSearchInput" placeholder="ابحث...">
+                </div>
+                <div class="patients-table" id="patientsTable"></div>
+            </div>
+            <div class="patient-form-section">
+                <h3>إضافة مريض جديد</h3>
+                <form id="patientForm" class="patient-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> الاسم</label>
+                            <input type="text" id="patientName" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-phone"></i> الهاتف</label>
+                            <input type="tel" id="patientPhone" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-calendar-alt"></i> العمر</label>
+                            <input type="number" id="patientAge">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-venus-mars"></i> النوع</label>
+                            <select id="patientGender">
+                                <option value="">اختر</option>
+                                <option value="male">ذكر</option>
+                                <option value="female">أنثى</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-map-marker-alt"></i> العنوان</label>
+                        <input type="text" id="patientAddress">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-sticky-note"></i> ملاحظات</label>
+                        <textarea id="patientNotes" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit"><i class="fas fa-save"></i> حفظ المريض</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <a href="https://wa.me/201017318705" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <footer><div class="footer-bottom"><p>© 2024 عيادة المخ والأعصاب</p></div></footer>
+    <script src="js/patient.js"></script>
+</body>
+</html>

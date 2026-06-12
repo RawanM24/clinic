@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تواصل - عيادة المخ والأعصاب</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        :root {
+            --primary: #059669;
+            --primary-dark: #047857;
+            --primary-light: #34d399;
+            --gold: #fbbf24;
+            --dark: #1f2937;
+            --gray: #6b7280;
+            --light: #ecfdf5;
+            --bg: #f0fdf4;
+            --white: #ffffff;
+            --shadow: 0 10px 40px rgba(0,0,0,0.1);
+            --shadow-sm: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        html, body { height: 100%; }
+        body { background: var(--bg); color: var(--dark); overflow: hidden; }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            padding: 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+        }
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .header-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .header-avatar::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 12px;
+            height: 12px;
+            background: #22c55e;
+            border-radius: 50%;
+            border: 2px solid var(--white);
+        }
+        .header-avatar i { font-size: 1.5rem; color: var(--primary); }
+        .header-info h3 { color: var(--white); font-size: 1.1rem; }
+        .header-info p { color: rgba(255,255,255,0.8); font-size: 0.8rem; }
+        
+        .header-btn {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 50%;
+            color: var(--white);
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        
+        .chat-area {
+            height: calc(100vh - 180px);
+            margin-top: 80px;
+            margin-bottom: 100px;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .msg {
+            max-width: 80%;
+            padding: 15px 20px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            position: relative;
+            animation: pop 0.3s ease;
+        }
+        @keyframes pop {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .msg.me {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .msg.bot {
+            background: var(--white);
+            color: var(--dark);
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #e5e7eb;
+        }
+        
+        .msg.bot .bot-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 8px;
+        }
+        .msg.bot .bot-icon i { font-size: 0.7rem; color: var(--white); }
+        
+        .msg .time {
+            font-size: 0.7rem;
+            opacity: 0.6;
+            margin-top: 8px;
+        }
+        .msg.me .time { text-align: right; }
+        
+        .msg.bot strong { color: var(--primary); }
+        
+        .quick-actions {
+            padding: 15px;
+            background: var(--white);
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            flex-wrap: wrap;
+        }
+        
+        .q-btn {
+            background: var(--light);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .q-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+        
+        .input-area {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            padding: 15px 20px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+            z-index: 50;
+        }
+        
+        .input-area input {
+            flex: 1;
+            background: var(--light);
+            border: none;
+            padding: 15px 20px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-family: 'Cairo';
+        }
+        .input-area input:focus { outline: 2px solid var(--primary); }
+        
+        .input-area button {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border: none;
+            border-radius: 50%;
+            color: var(--white);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .input-area button:hover { background: var(--primary-dark); transform: scale(1.05); }
+        
+        .new-btn {
+            position: fixed;
+            top: 90px;
+            left: 20px;
+            background: var(--white);
+            color: var(--primary);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--primary);
+        }
+        
+        .welcome { text-align: center; padding: 40px 20px; }
+        .welcome .icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        .welcome .icon i { font-size: 2rem; color: var(--white); }
+        .welcome h2 { color: var(--dark); margin-bottom: 10px; }
+        .welcome p { color: var(--gray); }
+        
+        .welcome-list {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 20px;
+            text-align: right;
+            margin-top: 20px;
+            list-style: none;
+        }
+        .welcome-list h3 { color: var(--primary); margin-bottom: 15px; }
+        .welcome-list li { 
+            margin-bottom: 12px; 
+            color: var(--gray); 
+            padding: 8px 0;
+            border-bottom: 1px solid #f0fdf4;
+        }
+        
+        @media (max-width: 600px) {
+            .msg { max-width: 90%; }
+            .header-info p { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <div class="header-avatar"><i class="fas fa-user-md"></i></div>
+            <div class="header-info">
+                <h3>عيادة المخ والأعصاب</h3>
+                <p>متصل ✓</p>
+            </div>
+        </div>
+        <button class="header-btn" onclick="clearChat()"><i class="fas fa-trash"></i></button>
+    </header>
+    
+    <button class="new-btn" onclick="clearChat()">
+        <i class="fas fa-plus"></i> محادثة جديدة
+    </button>
+
+    <div class="chat-area" id="chatArea"></div>
+
+    <div class="quick-actions">
+        <button class="q-btn" onclick="respond('سعر')">💰 السعر</button>
+        <button class="q-btn" onclick="respond('موعد')">🕐 المواعيد</button>
+        <button class="q-btn" onclick="respond('عنوان')">📍 العنوان</button>
+        <button class="q-btn" onclick="respond('خدمات')">🩺 الخدمات</button>
+    </div>
+
+    <div class="input-area">
+        <input type="text" id="msgInput" placeholder="اكتب رسالتك...">
+        <button onclick="send()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+
+    <script>
+        const KEY = 'clinic_chats';
+        
+        function getChats() { return JSON.parse(localStorage.getItem(KEY) || '[]'); }
+        
+        function add(text, who) {
+            const chats = getChats();
+            chats.push({t: text, w: who, time: new Date().toISOString()});
+            localStorage.setItem(KEY, JSON.stringify(chats));
+        }
+        
+        function showChats() {
+            const chats = getChats();
+            const area = document.getElementById('chatArea');
+            
+            if (chats.length === 0) {
+                area.innerHTML = `
+                    <div class="welcome">
+                        <div class="icon"><i class="fas fa-user-md"></i></div>
+                        <h2>مرحباً! 👋</h2>
+                        <p>اختر من الأزرار أو اسألني</p>
+                    </div>
+                    <ul class="welcome-list">
+                        <h3>الأسئلة الشائعة:</h3>
+                        <li>💰 سعر الكشف</li>
+                        <li>🕐 مواعيد العمل</li>
+                        <li>📍 عنوان العيادة</li>
+                        <li>🩺 الخدمات الطبية</li>
+                    </ul>
+                `;
+                return;
+            }
+            
+            area.innerHTML = chats.map(c => `
+                <div class="msg ${c.w}">
+                    ${c.w === 'bot' ? '<span class="bot-icon"><i class="fas fa-head-side"></i></span>' : ''}
+                    ${c.t}
+                    <div class="time">${new Date(c.time).toLocaleTimeString('ar-EG', {hour:'2-digit', minute:'2-digit'})}</div>
+                </div>
+            `).join('');
+            
+            area.scrollTop = area.scrollHeight;
+        }
+        
+        function getReply(text) {
+            const t = text.toLowerCase();
+            
+            if (t === 'سعر' || t.includes('سعر') || t.includes('فلوس')) {
+                return `💰 <strong>أسعار الكشف:</strong><br><br>` +
+                    `• الكشف الأولي: <strong>500 جنية</strong><br>` +
+                    `• المتابعة: <strong>300 جنية</strong><br>` +
+                    `💳 طرق الدفع: كاش - فيزا`;
+            }
+            
+            if (t === 'موعد' || t.includes('وقت') || t.includes('ساعة')) {
+                return `🕐 <strong>مواعيد العمل:</strong><br><br>` +
+                    `السبت - الخميس:<br>` +
+                    `• الصباح: 9 ص - 2 م<br>` +
+                    `• المساء: 4 م - 9 م<br><br>` +
+                    `⏰ مدة الكشف: 30 دقيقة`;
+            }
+            
+            if (t === 'عنوان' || t.includes('موقع') || t.includes('عنوان')) {
+                return `📍 <strong>عنوان العيادة:</strong><br><br>` +
+                    `القاهرة - مصر الجديدة<br>` +
+                    `شارع الحجاز<br><br>` +
+                    `📞 01234567890`;
+            }
+            
+            if (t === 'خدمات' || t.includes('خدمة')) {
+                return `🩺 <strong>الخدمات:</strong><br><br>` +
+                    `1️⃣ <strong>أمراض المخ:</strong><br>` +
+                    `صداع - دوخة - صرع<br><br>` +
+                    `2️⃣ <strong>العمود الفقري:</strong><br>` +
+                    `آلام ظهر - رقبة<br><br>` +
+                    `3️⃣ <strong>أعصاب الأطراف:</strong><br>` +
+                    `تنميل - آلام`;
+            }
+            
+            if (t.includes('مرحبا') || t.includes('السلام')) {
+                return `👋 مرحباً! 👨‍⚕️<br><br>اختر من الأزرار أو اسألني عن:<br>• السعر • المواعيد • العنوان`;
+            }
+            
+            return `✅ شكراً لتواصلك!<br><br>` +
+                `للمساعدة: 01234567890`;
+        }
+        
+        function send() {
+            const text = document.getElementById('msgInput').value.trim();
+            if (!text) return;
+            
+            add(text, 'me');
+            showChats();
+            document.getElementById('msgInput').value = '';
+            
+            setTimeout(() => {
+                const reply = getReply(text);
+                add(reply, 'bot');
+                showChats();
+            }, 800);
+        }
+        
+        function respond(type) {
+            add(type, 'me');
+            showChats();
+            
+            setTimeout(() => {
+                const reply = getReply(type);
+                add(reply, 'bot');
+                showChats();
+            }, 500);
+        }
+        
+        function clearChat() {
+            if (confirm('محادثة جديدة؟')) {
+                localStorage.removeItem(KEY);
+                showChats();
+            }
+        }
+        
+        document.getElementById('msgInput').addEventListener('keypress', e => {
+            if (e.key === 'Enter') send();
+        });
+        
+        showChats();
+    </script>
+</body>
+</html>
